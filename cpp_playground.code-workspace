@@ -8,6 +8,9 @@
         },
         {
             "path": "1_c++"
+        },
+        {
+            "path": "cli11"
         }
     ],
     "settings": {
