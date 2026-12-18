@@ -1,0 +1,8 @@
+#!/bin/bash -e
+
+SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+cd $SCRIPT_PATH/..
+
+cmake -S . -B build
+cmake --build build
+cmake --install build --config Release --strip --prefix build

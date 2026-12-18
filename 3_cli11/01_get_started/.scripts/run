@@ -7,4 +7,4 @@ cmake -S . -B build
 cmake --build build
 
 echo && echo "Running..."
-./build/cli_get_started
+./build/cli_get_started "$@"

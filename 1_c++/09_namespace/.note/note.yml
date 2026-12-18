@@ -1,0 +1,3 @@
+purpose:
+  1: primary use to avoid name collisions
+  2: anonymous namespace for internal linkage - only accessible within the same translation unit

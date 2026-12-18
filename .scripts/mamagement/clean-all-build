@@ -26,5 +26,6 @@ clear() {
 }
 
 clear 1_c++
+clear 3_cli11
 
 echo "Done"

@@ -1,6 +1,0 @@
-links:
-  github: https://github.com/CLIUtils/CLI11
-  documentation: https://cliutils.github.io/CLI11/book-basics.html
-
-CLI11.hpp:
-  download: https://github.com/CLIUtils/CLI11/releases

@@ -5,4 +5,6 @@ cd $SCRIPT_PATH/..
 
 cmake -B build
 cmake --build build
-cmake --install build --config Release --strip --prefix build
+
+echo && echo "Running..."
+./build/namespace_example
