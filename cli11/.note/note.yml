@@ -4,3 +4,11 @@ links:
 
 CLI11.hpp:
   download: https://github.com/CLIUtils/CLI11/releases
+
+note:
+  header only: it is OK for compile speed as long as include in a single file
+
+Commands:
+  1: subcommands
+  2: flags -> boolean
+  3: options -> values, can be positional or named
