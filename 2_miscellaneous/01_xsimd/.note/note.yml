@@ -1,0 +1,17 @@
+Github: 
+  url: https://github.com/xtensor-stack/xsimd
+  download:
+    type: header only
+    from: https://github.com/xtensor-stack/xsimd/tree/master/include/xsimd
+    to: the include folder
+
+
+Check if avx is supported:
+  command: 
+    1: grep -o 'avx[^ ]*' /proc/cpuinfo
+    2: grep -o 'avx512[^ ]*' /proc/cpuinfo
+    3: grep -q avx /proc/cpuinfo && echo 'AVX supported' || echo 'AVX not supported'
+
+.gitignore:
+  purpose: Ignore the xsimd include directory
+  entry: include/xsimd/

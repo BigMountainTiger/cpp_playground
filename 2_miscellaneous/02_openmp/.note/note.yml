@@ -1,0 +1,9 @@
+purpose: 
+  - A cross-platform API for shared-memory parallel programming in C, C++, and Fortran
+  - It lets you split work across CPU threads—and offload to accelerators like GPUs
+  - It uses compiler directives rather than manual thread management
+
+omp.h: 
+  1: It is available by default in most C/C++ compilers that support OpenMP
+  2: Need to add to CMakeLists.txt to link against OpenMP libraries
+  3: Performance gain can be obversed when "#pragma omp parallel for schedule(static)" applied
