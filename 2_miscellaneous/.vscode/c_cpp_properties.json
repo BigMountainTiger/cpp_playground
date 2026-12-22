@@ -3,9 +3,7 @@
     "configurations": [
         {
             "name": "1_c++",
-            "includePath": [
-                "/home/song/Sandbox/EXTERN/CLI11/build/include"
-            ],
+            "includePath": [],
             "defines": [],
             "cStandard": "c17",
             "cppStandard": "c++23",

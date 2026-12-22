@@ -4,3 +4,4 @@ SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
 cd $SCRIPT_PATH/..
 
 rm -rf build && find . -type d -name build
+rm -rf example_folder && find . -type d -name example_folder

@@ -7,4 +7,4 @@ cmake -B build
 cmake --build build
 
 echo && echo "Running..."
-./build/namespace_example
+./build/files_and_directories_example
