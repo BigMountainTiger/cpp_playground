@@ -7,6 +7,9 @@
             "path": ".scripts"
         },
         {
+            "path": "EXTERN"
+        },
+        {
             "path": "1_c++"
         },
         {
@@ -32,6 +35,7 @@
             "**/build-*": true
         },
         // GIT
+        "git.detectSubmodules": false,
         "git.autoRepositoryDetection": false,
         // CMake
         "cmake.autoDetectSourceDirectory": false,

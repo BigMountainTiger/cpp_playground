@@ -1,0 +1,15 @@
+#!/bin/bash -e
+
+SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+cd $SCRIPT_PATH/../../../..
+cd EXTERN/snappy
+
+mkdir -p build && cd build
+cmake -DSNAPPY_BUILD_TESTS=OFF \
+	-DSNAPPY_BUILD_BENCHMARKS=OFF \
+	-DBUILD_SHARED_LIBS=OFF \
+	-DCMAKE_INSTALL_PREFIX=. \
+	-DCMAKE_BUILD_TYPE=Release ..
+
+cmake --build .
+cmake --install .sss

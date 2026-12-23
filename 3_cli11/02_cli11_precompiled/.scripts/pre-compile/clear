@@ -1,0 +1,7 @@
+#!/bin/bash -e
+
+SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+cd $SCRIPT_PATH/../../../..
+cd EXTERN/CLI11
+
+rm -rf build && find . -type d -name build

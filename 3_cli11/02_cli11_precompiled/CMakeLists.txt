@@ -11,9 +11,10 @@ set(CMAKE_EXE_LINKER_FLAGS "-static")
 
 # CLI11
 add_library(CLI11 STATIC IMPORTED)
+
 set_target_properties(CLI11 PROPERTIES
-    IMPORTED_LOCATION "/home/song/Sandbox/EXTERN/CLI11/build/lib/libCLI11.a"
-    INTERFACE_INCLUDE_DIRECTORIES "/home/song/Sandbox/EXTERN/CLI11/build/include"
+    IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/../../EXTERN/CLI11/build/lib/libCLI11.a"
+    INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/../../EXTERN/CLI11/build/include"
 )
 
 add_executable(cli_get_started src/main.cpp)

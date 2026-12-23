@@ -1,0 +1,6 @@
+[submodule "EXTERN/CLI11"]
+	path = EXTERN/CLI11
+	url = https://github.com/CLIUtils/CLI11.git
+[submodule "EXTERN/snappy"]
+	path = EXTERN/snappy
+	url = https://github.com/google/snappy.git

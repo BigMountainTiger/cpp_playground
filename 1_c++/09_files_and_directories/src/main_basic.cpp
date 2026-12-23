@@ -27,7 +27,7 @@ class TheFileSystem {
 
 class TheTextFile {
   private:
-    std::string file_name_ = "example_folder/example_file.txt";
+    std::string file_name_ = "example_folder/basic_example_file.txt";
 
   public:
     virtual ~TheTextFile() = default;
@@ -67,7 +67,7 @@ struct Player {
 
 class TheBinaryFile {
   private:
-    std::string file_name_ = "example_folder/example_file.dat";
+    std::string file_name_ = "example_folder/basic_example_file.dat";
 
   public:
     virtual ~TheBinaryFile() = default;

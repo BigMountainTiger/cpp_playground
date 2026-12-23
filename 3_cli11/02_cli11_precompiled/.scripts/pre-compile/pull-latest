@@ -1,5 +1,6 @@
 #!/bin/bash -e
 
-# The CLI11 is cloned into the CLI11_DIR
-CLI11_DIR="/home/song/Sandbox/EXTERN/CLI11"
-cd $CLI11_DIR/CLI11 && git pull
+SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+cd $SCRIPT_PATH/../../../..
+
+git submodule update --init EXTERN/CLI11

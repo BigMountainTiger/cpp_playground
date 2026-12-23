@@ -1,0 +1,12 @@
+CLI11:
+  add: git submodule add https://github.com/CLIUtils/CLI11.git EXTERN/CLI11
+  update: |
+    git submodule update --init EXTERN/CLI11
+    git submodule update --remote EXTERN/CLI11
+
+
+snappy:
+  add: git submodule add https://github.com/google/snappy.git EXTERN/snappy
+  update: |
+    git submodule update --init EXTERN/snappy
+    git submodule update --remote EXTERN/snappy
