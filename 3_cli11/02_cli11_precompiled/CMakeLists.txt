@@ -21,4 +21,8 @@ add_executable(cli_get_started src/main.cpp)
 target_link_libraries(cli_get_started PRIVATE CLI11)
 target_sources(cli_get_started PRIVATE)
 
-install(TARGETS cli_get_started RUNTIME DESTINATION bin)
+install(TARGETS cli_get_started
+    RUNTIME DESTINATION bin
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+)

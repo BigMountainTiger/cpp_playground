@@ -1,29 +1,8 @@
+#include "shared/the_file_system.hpp"
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <string>
-
-namespace fs = std::filesystem;
-
-class TheFileSystem {
-  private:
-    fs::path path_ = "example_folder";
-
-  public:
-    virtual ~TheFileSystem() {
-        printf("Removing the directory: %s\n", path_.c_str());
-        if (fs::exists(path_)) {
-            fs::remove_all(path_);
-        }
-    }
-
-    void create_the_directory() {
-        printf("Creating the directory: %s\n", path_.c_str());
-        if (!fs::exists(path_)) {
-            fs::create_directory(path_);
-        }
-    }
-};
 
 class TheTextFile {
   private:
