@@ -1,12 +1,12 @@
 #!/bin/bash -e
 
 SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
-cd $SCRIPT_PATH/..
+cd $SCRIPT_PATH/../..
 
-EXECUTABLE="1-basic-example"
+EXECUTABLE="seek_1_string_seek_example"
 
 cmake -B build
 cmake --build build --target $EXECUTABLE
 
 echo && echo "Running $EXECUTABLE..."
-./build/$EXECUTABLE
+	./build/$EXECUTABLE

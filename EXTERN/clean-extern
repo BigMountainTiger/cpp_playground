@@ -1,0 +1,22 @@
+#!/bin/bash
+
+SCRIPT_DIR=$(dirname "$0")
+cd $SCRIPT_DIR
+
+clear() {
+	directories=($(find . -mindepth 1 -maxdepth 1 -not -path '*/.*' -type d -printf '%f\n'))
+	directories=($(echo "${directories[@]}" | tr ' ' '\n' | sort))
+
+	for directory in "${directories[@]}"; do
+		(
+			cd $directory
+			echo "Cleaning $directory"
+			rm -rf build && find . -type d -name build
+		)
+	done
+	echo
+
+}
+
+clear
+echo "Done"

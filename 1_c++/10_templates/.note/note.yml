@@ -1,0 +1,30 @@
+definition:
+  1: |
+    A template in C++ is a compile-time blueprint that allows you to write
+    a single generic function, class, or variable that works with any data type
+  2: |
+    Instead of writing duplicate code for int, double, or custom objects, 
+    the compiler automatically generates the type-specific code for you when the template is used
+  3: |
+    Templates are the foundation of generic programming in C++ and power the entire Standard Template Library (STL),
+    including containers like std::vector and algorithms like std::sort
+
+key wordds:
+  1: compile-time
+  2: data type
+  3: generic
+
+Type of templates:
+  1:
+    name: function template
+    purpose: Used to create a single function that operates on different data types
+  2:
+    name: class template
+    purpose: Used to build data structures or classes where the type of data stored can vary (such as std::vector<T>)
+  3:
+    name: Alias Templates (C++11)
+    purpose: Create parameterized using type aliases
+    Why: Make a template simpler to use by fixing some types or simpyly just a short name
+  4:
+    name: variable template (C++14)
+    purpose: Define a family of variables parameterized by type (e.g., template <typename T> constexpr T pi = T(3.14159);)

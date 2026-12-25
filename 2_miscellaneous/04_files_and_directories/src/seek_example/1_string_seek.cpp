@@ -1,4 +1,4 @@
-#include "shared/the_file_system.hpp"
+#include "../shared/the_file_system.hpp"
 
 int main() {
     auto the_file_system = TheFileSystem();
