@@ -15,10 +15,24 @@ target_link_libraries(basic_1_basic_example PRIVATE
 )
 target_sources(basic_1_basic_example PRIVATE)
 
-# seek example
+# seek example ---------------------
 # 1_string_seek_example
 add_executable(seek_1_string_seek_example src/seek_example/1_string_seek.cpp)
 target_link_libraries(seek_1_string_seek_example PRIVATE
     the_file_system
 )
 target_sources(seek_1_string_seek_example PRIVATE)
+
+# 2_binary_seek_example
+add_executable(seek_2_binary_seek_example src/seek_example/2_binary_seek.cpp)
+target_link_libraries(seek_2_binary_seek_example PRIVATE
+    the_file_system
+)
+target_sources(seek_2_binary_seek_example PRIVATE)
+
+# 3_gapped_seek_example
+add_executable(seek_3_gapped_seek_example src/seek_example/3_gapped_seek.cpp)
+target_link_libraries(seek_3_gapped_seek_example PRIVATE
+    the_file_system
+)
+target_sources(seek_3_gapped_seek_example PRIVATE)

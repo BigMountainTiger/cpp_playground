@@ -1,0 +1,8 @@
+file.seekg(offset, dir):
+file.seekp(offset, dir):
+
+offset: Signed byte/character distance (std::streamoff, positive or negative)
+dir:
+  std::ios::beg: Relative to the beginning of file
+  std::ios::cur: Relative to the current position
+  std::ios::end: Relative to the end of file
