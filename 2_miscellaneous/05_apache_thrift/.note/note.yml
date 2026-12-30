@@ -1,0 +1,17 @@
+What is apache thrift:
+  1: |
+    an open-source remote procedure call (RPC) framework and interface definition language (IDL) used to build scalable,
+    cross-language services.
+  2: |
+    Originally developed at Facebook to connect microservices written in different programming languages,
+    it was donated to the Apache Software Foundation in 2008
+
+Installation:
+  linux:
+    thrift-compiler: |
+      sudo apt update
+      sudo apt install thrift-compiler
+    Language Libraries:
+      c++: sudo apt install libthrift-dev
+      python: pip install thrift
+      nodejs: npm install thrift

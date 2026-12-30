@@ -1,0 +1,13 @@
+#!/bin/bash -e
+
+SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+cd $SCRIPT_PATH/..
+
+TARGET_DIR="src/thrift"
+rm -rf $TARGET_DIR && mkdir -p $TARGET_DIR
+
+thrift -out $TARGET_DIR \
+	--gen cpp thrift/user.thrift
+
+echo "thrift generated files:"
+du -h $TARGET_DIR/*

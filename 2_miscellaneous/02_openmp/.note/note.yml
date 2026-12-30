@@ -6,4 +6,6 @@ purpose:
 omp.h: 
   1: It is available by default in most C/C++ compilers that support OpenMP
   2: Need to add to CMakeLists.txt to link against OpenMP libraries
-  3: Performance gain can be obversed when "#pragma omp parallel for schedule(static)" applied
+  3: 
+    Performance gain: It can be obversed when "#pragma omp parallel for schedule(static)" applied
+    Test: Comment out and un-comment the pragma to see difference
