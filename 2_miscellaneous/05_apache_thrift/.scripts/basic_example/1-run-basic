@@ -1,9 +1,9 @@
 #!/bin/bash -e
 
 SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
-cd $SCRIPT_PATH/..
+cd $SCRIPT_PATH/../..
 
-EXECUTABLE="2-seek-example"
+EXECUTABLE="basic_1_basic_example"
 
 cmake -B build
 cmake --build build --target $EXECUTABLE

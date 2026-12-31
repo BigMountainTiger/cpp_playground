@@ -1,9 +1,9 @@
 #!/bin/bash -e
 
 SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
-cd $SCRIPT_PATH/..
+cd $SCRIPT_PATH/../..
 
-EXECUTABLE="apache_thrift_example"
+EXECUTABLE="parquet_1_read_example"
 
 cmake -B build
 cmake --build build --target $EXECUTABLE

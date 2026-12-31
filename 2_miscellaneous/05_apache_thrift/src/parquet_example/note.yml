@@ -1,0 +1,6 @@
+apache arrow:
+  Github: https://github.com/apache/arrow
+  thrift file:
+    link: https://github.com/apache/arrow/blob/main/cpp/src/parquet/parquet.thrift
+    Add it to: thrift folder
+    Remove: cpp_include "parquet/windows_compatibility.h" because I don't need it

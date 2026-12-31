@@ -4,7 +4,7 @@
  * DO NOT EDIT UNLESS YOU ARE SURE THAT YOU KNOW WHAT YOU ARE DOING
  *  @generated
  */
-#include "user_types.h"
+#include "basic_example_types.h"
 
 #include <algorithm>
 #include <ostream>
@@ -14,29 +14,30 @@
 
 
 
-User::~User() noexcept {
+BasicExample::~BasicExample() noexcept {
 }
 
 
-void User::__set_id(const int32_t val) {
+void BasicExample::__set_id(const int32_t val) {
   this->id = val;
 }
 
-void User::__set_name(const std::string& val) {
+void BasicExample::__set_name(const std::string& val) {
   this->name = val;
 }
 
-void User::__set_active(const bool val) {
+void BasicExample::__set_active(const bool val) {
   this->active = val;
+__isset.active = true;
 }
-std::ostream& operator<<(std::ostream& out, const User& obj)
+std::ostream& operator<<(std::ostream& out, const BasicExample& obj)
 {
   obj.printTo(out);
   return out;
 }
 
 
-uint32_t User::read(::apache::thrift::protocol::TProtocol* iprot) {
+uint32_t BasicExample::read(::apache::thrift::protocol::TProtocol* iprot) {
 
   ::apache::thrift::protocol::TInputRecursionTracker tracker(*iprot);
   uint32_t xfer = 0;
@@ -48,6 +49,8 @@ uint32_t User::read(::apache::thrift::protocol::TProtocol* iprot) {
 
   using ::apache::thrift::protocol::TProtocolException;
 
+  bool isset_id = false;
+  bool isset_name = false;
 
   while (true)
   {
@@ -60,7 +63,7 @@ uint32_t User::read(::apache::thrift::protocol::TProtocol* iprot) {
       case 1:
         if (ftype == ::apache::thrift::protocol::T_I32) {
           xfer += iprot->readI32(this->id);
-          this->__isset.id = true;
+          isset_id = true;
         } else {
           xfer += iprot->skip(ftype);
         }
@@ -68,7 +71,7 @@ uint32_t User::read(::apache::thrift::protocol::TProtocol* iprot) {
       case 2:
         if (ftype == ::apache::thrift::protocol::T_STRING) {
           xfer += iprot->readString(this->name);
-          this->__isset.name = true;
+          isset_name = true;
         } else {
           xfer += iprot->skip(ftype);
         }
@@ -90,13 +93,17 @@ uint32_t User::read(::apache::thrift::protocol::TProtocol* iprot) {
 
   xfer += iprot->readStructEnd();
 
+  if (!isset_id)
+    throw TProtocolException(TProtocolException::INVALID_DATA);
+  if (!isset_name)
+    throw TProtocolException(TProtocolException::INVALID_DATA);
   return xfer;
 }
 
-uint32_t User::write(::apache::thrift::protocol::TProtocol* oprot) const {
+uint32_t BasicExample::write(::apache::thrift::protocol::TProtocol* oprot) const {
   uint32_t xfer = 0;
   ::apache::thrift::protocol::TOutputRecursionTracker tracker(*oprot);
-  xfer += oprot->writeStructBegin("User");
+  xfer += oprot->writeStructBegin("BasicExample");
 
   xfer += oprot->writeFieldBegin("id", ::apache::thrift::protocol::T_I32, 1);
   xfer += oprot->writeI32(this->id);
@@ -106,16 +113,17 @@ uint32_t User::write(::apache::thrift::protocol::TProtocol* oprot) const {
   xfer += oprot->writeString(this->name);
   xfer += oprot->writeFieldEnd();
 
-  xfer += oprot->writeFieldBegin("active", ::apache::thrift::protocol::T_BOOL, 3);
-  xfer += oprot->writeBool(this->active);
-  xfer += oprot->writeFieldEnd();
-
+  if (this->__isset.active) {
+    xfer += oprot->writeFieldBegin("active", ::apache::thrift::protocol::T_BOOL, 3);
+    xfer += oprot->writeBool(this->active);
+    xfer += oprot->writeFieldEnd();
+  }
   xfer += oprot->writeFieldStop();
   xfer += oprot->writeStructEnd();
   return xfer;
 }
 
-void swap(User &a, User &b) {
+void swap(BasicExample &a, BasicExample &b) {
   using ::std::swap;
   swap(a.id, b.id);
   swap(a.name, b.name);
@@ -123,25 +131,25 @@ void swap(User &a, User &b) {
   swap(a.__isset, b.__isset);
 }
 
-User::User(const User& other0) {
+BasicExample::BasicExample(const BasicExample& other0) {
   id = other0.id;
   name = other0.name;
   active = other0.active;
   __isset = other0.__isset;
 }
-User& User::operator=(const User& other1) {
+BasicExample& BasicExample::operator=(const BasicExample& other1) {
   id = other1.id;
   name = other1.name;
   active = other1.active;
   __isset = other1.__isset;
   return *this;
 }
-void User::printTo(std::ostream& out) const {
+void BasicExample::printTo(std::ostream& out) const {
   using ::apache::thrift::to_string;
-  out << "User(";
+  out << "BasicExample(";
   out << "id=" << to_string(id);
   out << ", " << "name=" << to_string(name);
-  out << ", " << "active=" << to_string(active);
+  out << ", " << "active="; (__isset.active ? (out << to_string(active)) : (out << "<null>"));
   out << ")";
 }
 

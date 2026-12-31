@@ -4,8 +4,8 @@
  * DO NOT EDIT UNLESS YOU ARE SURE THAT YOU KNOW WHAT YOU ARE DOING
  *  @generated
  */
-#ifndef user_TYPES_H
-#define user_TYPES_H
+#ifndef basic_example_TYPES_H
+#define basic_example_TYPES_H
 
 #include <iosfwd>
 
@@ -21,32 +21,30 @@
 
 
 
-class User;
+class BasicExample;
 
-typedef struct _User__isset {
-  _User__isset() : id(false), name(false), active(false) {}
-  bool id :1;
-  bool name :1;
+typedef struct _BasicExample__isset {
+  _BasicExample__isset() : active(false) {}
   bool active :1;
-} _User__isset;
+} _BasicExample__isset;
 
-class User : public virtual ::apache::thrift::TBase {
+class BasicExample : public virtual ::apache::thrift::TBase {
  public:
 
-  User(const User&);
-  User& operator=(const User&);
-  User() noexcept
-       : id(0),
-         name(),
-         active(0) {
+  BasicExample(const BasicExample&);
+  BasicExample& operator=(const BasicExample&);
+  BasicExample() noexcept
+               : id(0),
+                 name(),
+                 active(0) {
   }
 
-  virtual ~User() noexcept;
+  virtual ~BasicExample() noexcept;
   int32_t id;
   std::string name;
   bool active;
 
-  _User__isset __isset;
+  _BasicExample__isset __isset;
 
   void __set_id(const int32_t val);
 
@@ -54,21 +52,23 @@ class User : public virtual ::apache::thrift::TBase {
 
   void __set_active(const bool val);
 
-  bool operator == (const User & rhs) const
+  bool operator == (const BasicExample & rhs) const
   {
     if (!(id == rhs.id))
       return false;
     if (!(name == rhs.name))
       return false;
-    if (!(active == rhs.active))
+    if (__isset.active != rhs.__isset.active)
+      return false;
+    else if (__isset.active && !(active == rhs.active))
       return false;
     return true;
   }
-  bool operator != (const User &rhs) const {
+  bool operator != (const BasicExample &rhs) const {
     return !(*this == rhs);
   }
 
-  bool operator < (const User & ) const;
+  bool operator < (const BasicExample & ) const;
 
   uint32_t read(::apache::thrift::protocol::TProtocol* iprot) override;
   uint32_t write(::apache::thrift::protocol::TProtocol* oprot) const override;
@@ -76,9 +76,9 @@ class User : public virtual ::apache::thrift::TBase {
   virtual void printTo(std::ostream& out) const;
 };
 
-void swap(User &a, User &b);
+void swap(BasicExample &a, BasicExample &b);
 
-std::ostream& operator<<(std::ostream& out, const User& obj);
+std::ostream& operator<<(std::ostream& out, const BasicExample& obj);
 
 
 

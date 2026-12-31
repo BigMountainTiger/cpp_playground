@@ -1,0 +1,15 @@
+#!/bin/bash -e
+
+SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+cd $SCRIPT_PATH/../..
+
+THRIFT_FILE_NAME="parquet"
+
+TARGET_DIR="src/thrift/$THRIFT_FILE_NAME"
+rm -rf $TARGET_DIR && mkdir -p $TARGET_DIR
+
+thrift -out $TARGET_DIR \
+	--gen cpp thrift/$THRIFT_FILE_NAME.thrift
+
+echo "thrift generated files:"
+du -h $TARGET_DIR/*
