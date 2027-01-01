@@ -4,3 +4,8 @@ apache arrow:
     link: https://github.com/apache/arrow/blob/main/cpp/src/parquet/parquet.thrift
     Add it to: thrift folder
     Remove: cpp_include "parquet/windows_compatibility.h" because I don't need it
+
+FileMetaData:
+  offsets: |
+    Yes, all byte offsets stored inside the Apache Parquet FileMetaData structure are absolute byte offsets measured
+    from the very beginning of the file (byte 0, starting right at the opening PAR1 magic number)
