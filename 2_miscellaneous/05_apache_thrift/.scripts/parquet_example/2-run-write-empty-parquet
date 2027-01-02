@@ -1,0 +1,15 @@
+#!/bin/bash -e
+
+SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
+cd $SCRIPT_PATH/../..
+
+EXECUTABLE="parquet_2_write_empty_parquet"
+
+cmake -B build
+cmake --build build --target $EXECUTABLE
+
+echo && echo "Running $EXECUTABLE..."
+./build/$EXECUTABLE
+
+echo && echo "Querying the parquet file:"
+duckdb -c "SELECT * FROM 'parquet_files/write_example/empty.parquet' LIMIT 10;"

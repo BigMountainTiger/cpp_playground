@@ -4,3 +4,6 @@ SCRIPT_PATH="$(dirname -- "${BASH_SOURCE[0]}")"
 cd $SCRIPT_PATH/..
 
 rm -rf build && find . -type d -name build
+
+TEST_RESULT_DIR="parquet_files/write_example"
+rm -rf $TEST_RESULT_DIR && find . -type d -wholename $TEST_RESULT_DIR

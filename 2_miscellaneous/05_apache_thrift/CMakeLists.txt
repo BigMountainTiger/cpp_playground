@@ -26,3 +26,17 @@ target_link_libraries(parquet_1_read_example PRIVATE
 	PkgConfig::THRIFT
 	parquet_types
 )
+
+# 2_write_empty_parquet
+add_executable(parquet_2_write_empty_parquet src/parquet_example/2_write_empty_parquet.cpp)
+target_link_libraries(parquet_2_write_empty_parquet PRIVATE
+	PkgConfig::THRIFT
+	parquet_types
+)
+
+# 3_write_data_parquet
+add_executable(parquet_3_write_data_parquet src/parquet_example/3_write_data_parquet.cpp)
+target_link_libraries(parquet_3_write_data_parquet PRIVATE
+	PkgConfig::THRIFT
+	parquet_types
+)
