@@ -32,14 +32,14 @@ void read_file_meta_data() {
 
     auto metadata = parquet::format::FileMetaData();
     metadata.version = 1;
-    metadata.num_rows = 0;
+    metadata.num_rows = 2;
 
     auto& schema = metadata.schema;
 
     // Need the schema element
     auto element = parquet::format::SchemaElement();
     element.__set_name("schema");
-    element.__set_num_children(3);
+    element.__set_num_children(1);
     schema.push_back(element);
 
     // The actual column elements
@@ -48,15 +48,13 @@ void read_file_meta_data() {
     element.__set_type(parquet::format::Type::INT32);
     schema.push_back(element);
 
-    element = parquet::format::SchemaElement();
-    element.__set_name("name");
-    element.__set_type(parquet::format::Type::BYTE_ARRAY);
-    schema.push_back(element);
+    auto& row_groups = metadata.row_groups;
+    auto row_group = parquet::format::RowGroup();
+    row_groups.push_back(row_group);
 
-    element = parquet::format::SchemaElement();
-    element.__set_name("score");
-    element.__set_type(parquet::format::Type::INT32);
-    schema.push_back(element);
+    row_group.num_rows = 2;
+    auto col = parquet::format::ColumnChunk();
+    row_group.columns.push_back(col);
 
     auto transport = std::make_shared<TMemoryBuffer>();
     auto protocol = std::make_shared<TCompactProtocol>(transport);

@@ -1,0 +1,5 @@
+Snappy:
+  what: it is a fast compression library
+  url: https://github.com/google/snappy
+
+Example: 03_snappy

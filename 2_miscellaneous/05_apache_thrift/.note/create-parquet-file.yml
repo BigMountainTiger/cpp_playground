@@ -1,0 +1,117 @@
+AI help:
+  ask: |
+    parquet how to add a 2 row int column maually snappy it C++ without Apache Arrow
+  C++: |
+    #include <fstream>
+    #include <vector>
+    #include <cstdint>
+    #include <cstring>
+    #include <snappy.h>
+
+    // Generated from parquet.thrift using: thrift --gen cpp parquet.thrift
+    #include "parquet_types.h"
+    #include <thrift/protocol/TCompactProtocol.h>
+    #include <thrift/transport/TBufferTransports.h>
+
+    using namespace apache::thrift;
+    using namespace apache::thrift::protocol;
+    using namespace apache::thrift::transport;
+
+    // Helper to serialize any Thrift struct using Parquet's CompactProtocol
+    template <typename T>
+    std::string serializeThrift(const T& obj) {
+        auto transport = std::make_shared<TMemoryBuffer>();
+        TCompactProtocol protocol(transport);
+        obj.write(&protocol);
+        return transport->getBufferAsString();
+    }
+
+    int main() {
+        std::ofstream out("manual.parquet", std::ios::binary);
+
+        // 1. Write 4-byte Header Magic
+        out.write("PAR1", 4);
+
+        // 2. Prepare Raw Page Data (2 non-null int32 values: 10, 20)
+        // Because we define the column as REQUIRED, no definition/repetition levels are needed.
+        int32_t values[2] = {10, 20};
+        std::string raw_page_data(reinterpret_cast<char*>(values), sizeof(values));
+
+        // 3. Compress the Page Data with Snappy
+        // Note: Parquet uses raw Snappy block format (snappy::Compress), NOT Snappy framing format.
+        std::string compressed_data;
+        snappy::Compress(raw_page_data.data(), raw_page_data.size(), &compressed_data);
+
+        // 4. Build & Serialize PageHeader
+        parquet::DataPageHeader data_page_header;
+        data_page_header.__set_num_values(2);
+        data_page_header.__set_encoding(parquet::Encoding::PLAIN);
+        data_page_header.__set_definition_level_encoding(parquet::Encoding::RLE);
+        data_page_header.__set_repetition_level_encoding(parquet::Encoding::RLE);
+
+        parquet::PageHeader page_header;
+        page_header.__set_type(parquet::PageType::DATA_PAGE);
+        page_header.__set_uncompressed_page_size(raw_page_data.size());
+        page_header.__set_compressed_page_size(compressed_data.size());
+        page_header.__set_data_page_header(data_page_header);
+
+        std::string serialized_page_header = serializeThrift(page_header);
+
+        // Record start offset of the column chunk (right after "PAR1")
+        int64_t data_page_offset = out.tellp();
+
+        // Write PageHeader + Compressed Data
+        out.write(serialized_page_header.data(), serialized_page_header.size());
+        out.write(compressed_data.data(), compressed_data.size());
+
+        int64_t total_compressed_size = serialized_page_header.size() + compressed_data.size();
+        int64_t total_uncompressed_size = serialized_page_header.size() + raw_page_data.size();
+
+        // 5. Build Schema (Root group + 1 REQUIRED INT32 leaf column)
+        parquet::SchemaElement root;
+        root.__set_name("schema");
+        root.__set_num_children(1);
+
+        parquet::SchemaElement col;
+        col.__set_name("my_int_col");
+        col.__set_type(parquet::Type::INT32);
+        col.__set_repetition_type(parquet::FieldRepetitionType::REQUIRED);
+
+        // 6. Build ColumnChunk & RowGroup Metadata
+        parquet::ColumnMetaData col_meta;
+        col_meta.__set_type(parquet::Type::INT32);
+        col_meta.__set_encodings({parquet::Encoding::PLAIN});
+        col_meta.__set_path_in_schema({"my_int_col"});
+        col_meta.__set_codec(parquet::CompressionCodec::SNAPPY);
+        col_meta.__set_num_values(2);
+        col_meta.__set_total_uncompressed_size(total_uncompressed_size);
+        col_meta.__set_total_compressed_size(total_compressed_size);
+        col_meta.__set_data_page_offset(data_page_offset);
+
+        parquet::ColumnChunk col_chunk;
+        col_chunk.__set_file_offset(data_page_offset);
+        col_chunk.__set_meta_data(col_meta);
+
+        parquet::RowGroup row_group;
+        row_group.__set_columns({col_chunk});
+        row_group.__set_total_byte_size(total_uncompressed_size);
+        row_group.__set_num_rows(2);
+
+        // 7. Build & Serialize FileMetaData
+        parquet::FileMetaData file_meta;
+        file_meta.__set_version(1);
+        file_meta.__set_schema({root, col});
+        file_meta.__set_num_rows(2);
+        file_meta.__set_row_groups({row_group});
+
+        std::string serialized_footer = serializeThrift(file_meta);
+        out.write(serialized_footer.data(), serialized_footer.size());
+
+        // 8. Write 4-byte Footer Length (Little Endian) + 4-byte Footer Magic
+        uint32_t footer_len = static_cast<uint32_t>(serialized_footer.size());
+        out.write(reinterpret_cast<const char*>(&footer_len), sizeof(footer_len));
+        out.write("PAR1", 4);
+
+        out.close();
+        return 0;
+    }
